@@ -1,0 +1,653 @@
+
+
+* {
+  box-sizing: border-box;
+  
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: visible;
+  overflow-y: auto;
+  background-color: #78120B; 
+  color: white; 
+}
+
+/* Header Container */
+.header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background-color: #78120B;
+  border-bottom: 2px solid #D9B738;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 9999;
+}
+
+/* Mobile Menu Button */
+.menu-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background-color: #78120B;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.menu-btn:hover {
+  background-color: #D9B738;
+}
+
+.menu-btn:active {
+  transform: scale(0.95);
+}
+
+/* Menu Icon */
+.menu-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+/* Text wrapper */
+.header-text {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Title */
+.header-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* Subtitle */
+.header-subtitle {
+  font-size: 12px;
+  font-weight: 400;
+  color: white;
+  margin: 2px 0 0 0;
+  font-style: italic;
+}
+
+
+/* Mobile & Dropdown Menu */
+.mobile-menu {
+ position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  width: 100%;
+
+  background-color: #78120B;
+  border-bottom: 2px solid #D9B738;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 8px 16px 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+
+  z-index: 10000;
+}
+
+.mobile-menu-link {
+  display: block;
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.8;
+  padding: 12px 16px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-menu-link:hover,
+.mobile-menu-link:active {
+  background-color: #D9B738;
+  color: #78120B;
+}
+
+
+
+
+/* ကြီးတဲ့ screen တွေမှာ menu button ဖျောက်ချင်ရင် (optional) */
+@media (min-width: 768px) {
+  .menu-btn {
+    display: flex;
+  }
+}
+
+@media (max-width: 767px) {
+  .header {
+    position: relative;
+    z-index: 9999;
+  }
+
+  .menu-btn {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .mobile-menu {
+    display: flex;
+    width: 100%;
+  }
+}
+
+
+
+
+/* Body Container */
+.body-container {
+  padding: 32px 16px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* 2×2 Grid */
+.title-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Title Items */
+.title-item {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  padding: 16px;
+  color:white;
+  background-color: #78120B;
+  border-radius: 12px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+}
+
+/* Body Text */
+.body-text {
+  font-size: 15px;
+  line-height: 1.8;
+  color: white;
+  margin: 0;
+  text-align: justify;
+}
+
+.special{
+  color: #D9B738;
+}
+
+
+@media (max-width: 480px) {
+  .title-grid {
+    gap: 12px;
+  }
+
+  .title-item {
+    font-size: 22px;
+    min-height: 60px;
+  }
+}
+
+
+
+
+.booking-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.btn-booking {
+  padding: 14px 24px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  border-radius: 8px;
+  border: 1px solid #D9B738; /* Border အရောင်ထည့်ရန် */
+  background-color: #78120B; /* နောက်ခံအရောင်ထည့်ရန် */
+  color: white; /* စာသားအရောင်ထည့်ရန် */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration:none;
+}
+
+.btn-booking:hover {
+  background-color: #D9B738; /* Hover နောက်ခံအရောင်ထည့်ရန် */
+  color: black; /* Hover စာသားအရောင်ထည့်ရန် */
+  transform: translateY(-2px);
+}
+
+/* Quote နှင့် Menu အပိုင်း */
+.quote-card {
+  padding: 36px 28px;
+  border-radius: 12px;
+  
+  background-color: #D9B738; /* Card နောက်ခံအရောင်ထည့်ရန် */
+}
+
+.quote-text {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.9; /* မြန်မာစာ အပေါ်အောက် မထပ်စေရန် */
+  margin: 0 0 16px 0;
+  color: #78120B ; /* Quote စာသားအရောင်ထည့်ရန် */
+ 
+  background-color: #D9B738; /* Card နောက်ခံအရောင်ထည့်ရန် */
+}
+
+.quote-author {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 28px 0;
+  color: #78120B; /* စာရေးသူအမည် အရောင်ထည့်ရန် */
+ 
+  background-color: #D9B738; /* Card နောက်ခံအရောင်ထည့်ရန် */
+}
+
+.btn-menu {
+  padding: 12px 32px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  border-radius: 50px;
+  
+  background-color: #D9B738; /* ခလုတ်နောက်ခံအရောင်ထည့်ရန် */
+  color: #78120B; /* ခလုတ်စာသားအရောင်ထည့်ရန် */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-menu:hover {
+  background-color: #FFF3C4; /* Hover နောက်ခံအရောင်ထည့်ရန် */
+  color: black; /* Hover စာသားအရောင်ထည့်ရန် */
+}
+
+/* ဖုန်း Screen (Mobile) အတွက် ညှိပေးထားခြင်း */
+@media (max-width: 600px) {
+  .booking-btn-group {
+    flex-direction: column;
+  }
+
+  .btn-booking,
+  .btn-menu {
+    width: 100%;
+  }
+
+  .quote-text {
+    font-size: 16px;
+  }
+}
+
+
+
+
+.home-food {
+  display: block;
+  width: 100%;
+  max-width: 600px; /* လိုအပ်သလို အကျယ်ပြောင်းနိုင်ပါတယ် */
+  
+  object-fit: cover; /* ပုံဆွဲဆန့်မသွားဘဲ သပ်ရပ်စေရန် */
+  margin: 0 auto;
+  padding : 6px;
+  margin : 24px auto;
+}
+
+.no-underline {
+  text-decoration:none;
+  color:white;
+}
+
+.no-underline:hover{
+  background-color:#D9B738;
+  color:#78120B;
+}
+
+/* ဖုန်း Screen (Mobile) အတွက် ညှိပေးထားခြင်း */
+@media (max-width: 600px) {
+  .home-food {
+    max-width: 100%;
+    
+  }
+}
+
+
+
+
+.footer-container{
+  background-color: #FFF3C4;
+}
+
+.footer-text{
+  color:#78120B;
+}
+
+.detail-address{
+  color:white;
+}
+
+.detail-address:hover{
+  color:blue;
+}
+
+
+
+
+
+/* Branch Container */
+.branch-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  background-color: #78120B;
+}
+
+/* Header Image Wrapper */
+.branch-header-img {
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+/* Branch Title */
+.branch-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.7;
+  text-align: center;
+  margin: 24px 0;
+  padding: 0 8px;
+}
+
+/* Time Grid Container */
+.branch-time {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+/* Each Time Card */
+.branch-each-time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 12px;
+  background-color: #D9B738;
+  border: 2px solid #FFF3C4;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.branch-each-time:hover {
+  background-color: red;
+  border-color: blue;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Active (click လုပ်ချိန်) */
+.branch-each-time:active {
+  transform: translateY(0);
+}
+
+/* Time Text */
+.branch-each-time h6 {
+  font-size: 18px;
+  font-weight: 700;
+  color: black;
+  margin: 0 0 6px 0;
+}
+
+/* Meal Label */
+.branch-each-time p {
+  font-size: 13px;
+  font-weight: 500;
+  color: black;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .branch-time {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .branch-title {
+    font-size: 17px;
+  }
+}
+
+/* Mobile - column 2 ခုအတိုင်း ထားထားတယ် */
+@media (max-width: 480px) {
+  .branch-time {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .branch-each-time {
+    padding: 16px 8px;
+    border-radius: 10px;
+  }
+
+  .branch-each-time h6 {
+    font-size: 15px;
+  }
+
+  .branch-each-time p {
+    font-size: 11px;
+  }
+
+  .branch-title {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 18px 0;
+  }
+}
+
+
+
+
+
+/* Menu Container */
+.menu-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px;
+  background-color: #78120B;
+}
+
+/* Menu Title */
+.menu-container h1 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.7;
+  color: white;
+  text-align: center;
+  margin: 0 0 28px 0;
+  padding: 0 8px;
+}
+
+/* Grid Container */
+.menu-items-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Each Menu Card */
+.menu-items {
+  display: flex;
+  flex-direction: column;
+  background-color: #D9B738;
+  border: 2px solid #FFF3C4;
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Hover effect */
+.menu-items:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  border-color: red;
+}
+
+/* Image - 1:1 ratio, pixel size မတူပေမယ့် တူညီအောင် */
+.menu-items-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+/* Name */
+.menu-items-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: white;
+  margin: 12px 12px 4px 12px;
+  line-height: 1.5;
+  min-height: 42px;
+  display: -webkit-box;
+ 
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Price */
+.menu-items-price {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  margin: 0 12px 14px 12px;
+}
+
+/* Tablet - 3 column */
+@media (max-width: 900px) {
+  .menu-items-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Small tablet - 2 column */
+@media (max-width: 640px) {
+  .menu-items-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .menu-container h1 {
+    font-size: 17px;
+  }
+
+  .menu-items-name {
+    font-size: 13px;
+    min-height: 38px;
+  }
+
+  .menu-items-price {
+    font-size: 13px;
+  }
+}
+
+/* Mobile - 2 column အတိုင်း ထားထားတယ် */
+@media (max-width: 480px) {
+  .menu-items-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .menu-items {
+    border-radius: 10px;
+  }
+
+  .menu-items-name {
+    font-size: 12px;
+    margin: 8px 8px 2px 8px;
+    min-height: 34px;
+  }
+
+  .menu-items-price {
+    font-size: 12px;
+    margin: 0 8px 10px 8px;
+  }
+
+  .menu-container h1 {
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+}
+
+.address-detail{
+  background-color: #D9B738;
+  color: #78120B;
+}
+
+
+
+
+.menu-items-quantity {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #333;
+    background: #f5f5f5;
+    padding: 2px 12px;
+    border-radius: 999px;
+    margin: 4px 0;
+    text-align: center;
+}
+
+.menu-items button {
+    width: 100%;
+    margin-top: 8px;
+    padding: 10px 16px;
+    background: #ff7043;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    min-height: 44px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.menu-items button:active {
+    background: #f4511e;
+    transform: scale(0.98);
+}
